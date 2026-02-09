@@ -23,3 +23,8 @@ examples/*.png
 # Temporary files
 *.tmp
 *.temp
+
+# Coverage reports
+coverage/
+.phpunit.result.cache
+.phpunit.cache/

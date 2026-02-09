@@ -21,6 +21,10 @@
 - 🔲 **轮廓检测**: 查找、绘制、分析轮廓
 - ➕ **图像运算**: 加减乘除、位运算、混合
 - 👤 **人脸检测**: Haar 级联分类器 (支持 OpenCV XML 格式)
+- 📍 **特征检测**: 霍夫变换、角点检测、模板匹配
+- 🔗 **连通域分析**: 标记、统计
+- 🏔️ **图像金字塔**: 上采样、下采样
+- 🎨 **色彩映射**: 18种颜色映射 (JET, HOT, VIRIDIS等)
 
 ## 安装
 
@@ -306,6 +310,38 @@ php examples/real_face_detection.php
 | 运算 | add, subtract, bitwise_and/or/xor/not, addWeighted |
 | 直方图 | calcHist, equalizeHist, compareHist |
 | 人脸检测 | CascadeClassifier (Haar cascade) |
+| 霍夫变换 | HoughLines, HoughLinesP, HoughCircles |
+| 角点检测 | cornerHarris, goodFeaturesToTrack |
+| 模板匹配 | matchTemplate |
+| 连通域 | connectedComponents, connectedComponentsWithStats |
+| 图像金字塔 | pyrUp, pyrDown, buildPyramid |
+| 边界处理 | copyMakeBorder |
+| 色彩映射 | applyColorMap (18种色彩映射) |
+
+## 测试
+
+项目使用 PHPUnit 进行单元测试：
+
+```bash
+# 安装开发依赖
+composer install
+
+# 运行所有测试
+composer test
+# 或
+./vendor/bin/phpunit
+
+# 运行特定测试文件
+./vendor/bin/phpunit tests/Unit/MatTest.php
+
+# 生成测试覆盖率报告
+composer test-coverage
+```
+
+测试覆盖：
+- **81 个测试用例**
+- **143 个断言**
+- 覆盖 Mat、图像处理、绘图、特征检测、核心运算等模块
 
 ## 局限性
 

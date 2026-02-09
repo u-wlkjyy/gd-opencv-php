@@ -491,6 +491,76 @@ test("imread", function() {
 });
 
 // ============================================
+echo "\n--- 14. 新增功能 ---\n";
+// ============================================
+
+test("pyrDown", function() use ($testImg) {
+    $down = \CV\pyrDown($testImg);
+    return $down->cols === (int)(($testImg->cols + 1) / 2);
+});
+
+test("pyrUp", function() use ($testImg) {
+    $up = \CV\pyrUp($testImg);
+    return $up->cols === $testImg->cols * 2;
+});
+
+test("copyMakeBorder", function() use ($testImg) {
+    $bordered = \CV\copyMakeBorder($testImg, 10, 10, 10, 10, \CV\BORDER_CONSTANT, [255, 0, 0]);
+    return $bordered->cols === $testImg->cols + 20 && $bordered->rows === $testImg->rows + 20;
+});
+
+test("applyColorMap", function() use ($testImg) {
+    $gray = cvtColor($testImg, COLOR_BGR2GRAY);
+    $colored = \CV\applyColorMap($gray, \CV\COLORMAP_JET);
+    return $colored->channels === 3;
+});
+
+test("cornerHarris", function() use ($testImg) {
+    $gray = cvtColor($testImg, COLOR_BGR2GRAY);
+    $harris = \CV\cornerHarris($gray, 2, 3, 0.04);
+    return !$harris->empty();
+});
+
+test("goodFeaturesToTrack", function() use ($testImg) {
+    $gray = cvtColor($testImg, COLOR_BGR2GRAY);
+    $corners = \CV\goodFeaturesToTrack($gray, 10, 0.01, 10);
+    return is_array($corners);
+});
+
+test("connectedComponents", function() {
+    $img = new Mat(100, 100, CV_8U, [0, 0, 0]);
+    rectangle($img, [20, 20], [40, 40], [255, 255, 255], -1);
+    rectangle($img, [60, 60], [80, 80], [255, 255, 255], -1);
+    $gray = cvtColor($img, COLOR_BGR2GRAY);
+    list($_, $binary) = threshold($gray, 127, 255, THRESH_BINARY);
+    list($numLabels, $labeled) = \CV\connectedComponents($binary);
+    return $numLabels >= 2;
+});
+
+test("matchTemplate", function() {
+    $img = new Mat(100, 100, CV_8U, [128, 128, 128]);
+    rectangle($img, [30, 30], [50, 50], [255, 255, 255], -1);
+    $templ = new Mat(20, 20, CV_8U, [255, 255, 255]);
+    $result = \CV\matchTemplate($img, $templ, \CV\TM_SQDIFF);
+    return !$result->empty();
+});
+
+test("HoughLines", function() use ($testImg) {
+    $gray = cvtColor($testImg, COLOR_BGR2GRAY);
+    $edges = Canny($gray, 50, 150);
+    $lines = \CV\HoughLines($edges, 1, M_PI / 180, 50);
+    return is_array($lines);
+});
+
+test("HoughCircles", function() {
+    $img = new Mat(200, 200, CV_8U, [0, 0, 0]);
+    circle($img, [100, 100], 50, [255, 255, 255], 2);
+    $gray = cvtColor($img, COLOR_BGR2GRAY);
+    $circles = \CV\HoughCircles($gray, \CV\HOUGH_GRADIENT, 1, 50, 100, 30, 40, 60);
+    return is_array($circles);
+});
+
+// ============================================
 // 结果汇总
 // ============================================
 echo "\n========================================\n";

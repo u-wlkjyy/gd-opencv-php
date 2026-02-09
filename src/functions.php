@@ -19,6 +19,13 @@ require_once __DIR__ . '/Histogram.php';
 require_once __DIR__ . '/Contour.php';
 require_once __DIR__ . '/Core.php';
 require_once __DIR__ . '/Transform.php';
+require_once __DIR__ . '/Hough.php';
+require_once __DIR__ . '/Template.php';
+require_once __DIR__ . '/Corner.php';
+require_once __DIR__ . '/Connected.php';
+require_once __DIR__ . '/Pyramid.php';
+require_once __DIR__ . '/Border.php';
+require_once __DIR__ . '/ColorMap.php';
 
 // ============================================================================
 // Image I/O Functions
@@ -590,4 +597,144 @@ function merge(array $channels): Mat
 function LUT(Mat $src, array $lut): Mat
 {
     return Core::LUT($src, $lut);
+}
+
+// ============================================================================
+// Hough Transform
+// ============================================================================
+
+/**
+ * Standard Hough line detection
+ */
+function HoughLines(Mat $src, float $rho, float $theta, int $threshold, float $srn = 0, float $stn = 0): array
+{
+    return Hough::HoughLines($src, $rho, $theta, $threshold, $srn, $stn);
+}
+
+/**
+ * Probabilistic Hough line detection
+ */
+function HoughLinesP(Mat $src, float $rho, float $theta, int $threshold, float $minLineLength = 0, float $maxLineGap = 0): array
+{
+    return Hough::HoughLinesP($src, $rho, $theta, $threshold, $minLineLength, $maxLineGap);
+}
+
+/**
+ * Hough circle detection
+ */
+function HoughCircles(Mat $src, int $method, float $dp, float $minDist, float $param1 = 100, float $param2 = 100, int $minRadius = 0, int $maxRadius = 0): array
+{
+    return Hough::HoughCircles($src, $method, $dp, $minDist, $param1, $param2, $minRadius, $maxRadius);
+}
+
+// ============================================================================
+// Template Matching
+// ============================================================================
+
+/**
+ * Template matching
+ */
+function matchTemplate(Mat $image, Mat $templ, int $method = TM_SQDIFF): Mat
+{
+    return Template::matchTemplate($image, $templ, $method);
+}
+
+// ============================================================================
+// Corner Detection
+// ============================================================================
+
+/**
+ * Harris corner detection
+ */
+function cornerHarris(Mat $src, int $blockSize, int $ksize, float $k): Mat
+{
+    return Corner::cornerHarris($src, $blockSize, $ksize, $k);
+}
+
+/**
+ * Shi-Tomasi corner detection (Good Features to Track)
+ */
+function goodFeaturesToTrack(Mat $src, int $maxCorners, float $qualityLevel, float $minDistance, int $blockSize = 3, bool $useHarrisDetector = false, float $k = 0.04): array
+{
+    return Corner::goodFeaturesToTrack($src, $maxCorners, $qualityLevel, $minDistance, $blockSize, $useHarrisDetector, $k);
+}
+
+/**
+ * Subpixel corner refinement
+ */
+function cornerSubPix(Mat $src, array $corners, array $winSize, array $zeroZone, int $maxIterations = 30, float $epsilon = 0.001): array
+{
+    return Corner::cornerSubPix($src, $corners, $winSize, $zeroZone, $maxIterations, $epsilon);
+}
+
+// ============================================================================
+// Connected Components
+// ============================================================================
+
+/**
+ * Connected components labeling
+ */
+function connectedComponents(Mat $src, int $connectivity = 8): array
+{
+    return Connected::connectedComponents($src, $connectivity);
+}
+
+/**
+ * Connected components labeling with stats
+ */
+function connectedComponentsWithStats(Mat $src, int $connectivity = 8): array
+{
+    return Connected::connectedComponentsWithStats($src, $connectivity);
+}
+
+// ============================================================================
+// Image Pyramid
+// ============================================================================
+
+/**
+ * Downsample image (reduce size)
+ */
+function pyrDown(Mat $src, array $dstSize = []): Mat
+{
+    return Pyramid::pyrDown($src, $dstSize);
+}
+
+/**
+ * Upsample image (increase size)
+ */
+function pyrUp(Mat $src, array $dstSize = []): Mat
+{
+    return Pyramid::pyrUp($src, $dstSize);
+}
+
+/**
+ * Build Gaussian pyramid
+ */
+function buildPyramid(Mat $src, int $maxLevel): array
+{
+    return Pyramid::buildPyramid($src, $maxLevel);
+}
+
+// ============================================================================
+// Border
+// ============================================================================
+
+/**
+ * Add border to image
+ */
+function copyMakeBorder(Mat $src, int $top, int $bottom, int $left, int $right, int $borderType = BORDER_CONSTANT, array $value = [0, 0, 0]): Mat
+{
+    return Border::copyMakeBorder($src, $top, $bottom, $left, $right, $borderType, $value);
+}
+
+// ============================================================================
+// Color Map
+// ============================================================================
+
+/**
+ * Apply color map to image
+ */
+function applyColorMap(Mat $src, int $colormap): Mat
+{
+    return ColorMap::applyColorMap($src, $colormap);
 }

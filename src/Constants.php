@@ -124,3 +124,53 @@ const CV_16S = 3;
 const CV_32S = 4;
 const CV_32F = 5;
 const CV_64F = 6;
+
+/**
+ * Template matching methods
+ */
+const TM_SQDIFF = 0;
+const TM_SQDIFF_NORMED = 1;
+const TM_CCORR = 2;
+const TM_CCORR_NORMED = 3;
+const TM_CCOEFF = 4;
+const TM_CCOEFF_NORMED = 5;
+
+/**
+ * Hough transform methods
+ */
+const HOUGH_STANDARD = 0;
+const HOUGH_PROBABILISTIC = 1;
+const HOUGH_MULTI_SCALE = 2;
+const HOUGH_GRADIENT = 3;
+
+/**
+ * Connected components stats
+ */
+const CC_STAT_LEFT = 0;
+const CC_STAT_TOP = 1;
+const CC_STAT_WIDTH = 2;
+const CC_STAT_HEIGHT = 3;
+const CC_STAT_AREA = 4;
+
+/**
+ * Color maps
+ */
+const COLORMAP_AUTUMN = 0;
+const COLORMAP_BONE = 1;
+const COLORMAP_JET = 2;
+const COLORMAP_WINTER = 3;
+const COLORMAP_RAINBOW = 4;
+const COLORMAP_OCEAN = 5;
+const COLORMAP_SUMMER = 6;
+const COLORMAP_SPRING = 7;
+const COLORMAP_COOL = 8;
+const COLORMAP_HSV = 9;
+const COLORMAP_PINK = 10;
+const COLORMAP_HOT = 11;
+const COLORMAP_PARULA = 12;
+const COLORMAP_MAGMA = 13;
+const COLORMAP_INFERNO = 14;
+const COLORMAP_PLASMA = 15;
+const COLORMAP_VIRIDIS = 16;
+const COLORMAP_CIVIDIS = 17;
+const COLORMAP_TWILIGHT = 18;
