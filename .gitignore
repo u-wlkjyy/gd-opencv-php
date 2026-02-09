@@ -1,0 +1,25 @@
+# Ignore IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Composer
+/vendor/
+composer.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test outputs
+examples/*.jpg
+examples/*.png
+!examples/real_face.jpg
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp

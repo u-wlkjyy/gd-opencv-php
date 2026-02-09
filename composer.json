@@ -1,0 +1,40 @@
+{
+    "name": "u-wlkjyy/gd-opencv-php",
+    "description": "OpenCV-style image processing library for PHP using GD extension",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "opencv",
+        "image",
+        "processing",
+        "gd",
+        "computer-vision",
+        "image-processing",
+        "face-detection"
+    ],
+    "authors": [
+        {
+            "name": "wlkjyy",
+            "email": "wlkjyy@vip.qq.com"
+        }
+    ],
+    "homepage": "https://github.com/u-wlkjyy/gd-opencv-php",
+    "require": {
+        "php": ">=7.4",
+        "ext-gd": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "CV\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CV\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable"
+}
